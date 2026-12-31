@@ -277,6 +277,23 @@ func AllPalettes() []*PalettePreset {
 	return list
 }
 
+// PalettesByGroup returns presets belonging to group ("chinese" or "modern") in display order.
+func PalettesByGroup(group string) []*PalettePreset {
+	list := make([]*PalettePreset, 0, len(presetsOrder))
+	for _, id := range presetsOrder {
+		if p := presetsMap[id]; p != nil && p.Group == group {
+			list = append(list, p)
+		}
+	}
+	return list
+}
+
+// Lookup returns the PalettePreset for id and whether it was found.
+func Lookup(id string) (*PalettePreset, bool) {
+	p, ok := presetsMap[PaletteID(id)]
+	return p, ok
+}
+
 // Get returns the PalettePreset for id, falling back to PaletteChinaIvory.
 func Get(id string) *PalettePreset {
 	if p, ok := presetsMap[PaletteID(id)]; ok {

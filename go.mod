@@ -1,6 +1,6 @@
 module github.com/Uno5and/su
 
-go 1.27.5
+go 1.27.4
 
 require github.com/egoist/mygo v0.11.1
 

@@ -65,3 +65,36 @@ func TestAllPalettesAndApply(t *testing.T) {
 		tt.Frame()
 	}
 }
+
+func TestLookupAndPalettesByGroup(t *testing.T) {
+	p, ok := Lookup(string(PaletteTeal))
+	if !ok || p == nil || p.ID != PaletteTeal {
+		t.Fatalf("Lookup(%q) = (%v, %v), want PaletteTeal", PaletteTeal, p, ok)
+	}
+	if p, ok := Lookup("does-not-exist"); ok || p != nil {
+		t.Fatalf("Lookup(missing) = (%v, %v), want (nil, false)", p, ok)
+	}
+
+	chinese := PalettesByGroup("chinese")
+	if len(chinese) != 3 {
+		t.Fatalf("len(PalettesByGroup(\"chinese\")) = %d, want 3", len(chinese))
+	}
+
+	modern := PalettesByGroup("modern")
+	wantModern := []PaletteID{
+		PaletteTeal,
+		PaletteClaude,
+		PaletteLight,
+		PaletteDark,
+		PaletteTwilight,
+		PaletteSand,
+	}
+	if len(modern) != len(wantModern) {
+		t.Fatalf("len(PalettesByGroup(\"modern\")) = %d, want %d", len(modern), len(wantModern))
+	}
+	for i, want := range wantModern {
+		if modern[i].ID != want {
+			t.Errorf("modern[%d].ID = %q, want %q", i, modern[i].ID, want)
+		}
+	}
+}
